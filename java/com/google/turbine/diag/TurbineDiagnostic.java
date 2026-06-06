@@ -79,7 +79,7 @@ public class TurbineDiagnostic {
       requireNonNull(source); // line and column imply source is non-null
       sb.append(CharMatcher.breakingWhitespace().trimTrailingFrom(source.lineMap().line(position)))
           .append(System.lineSeparator());
-      sb.append(" ".repeat(column() - 1)).append('^');
+      sb.repeat(" ", column() - 1).append('^');
     }
     return sb.toString();
   }
@@ -96,22 +96,23 @@ public class TurbineDiagnostic {
       SourceFile source,
       int position) {
     switch (kind) {
-      case SYMBOL_NOT_FOUND:
-        {
+      case SYMBOL_NOT_FOUND ->
           checkArgument(
               args.size() == 1 && getOnlyElement(args) instanceof ClassSymbol,
               "diagnostic (%s) has invalid argument %s",
               kind,
               args);
-          break;
-        }
-      default: // fall out
+      default -> {}
     }
     return new TurbineDiagnostic(severity, kind, args, source, position);
   }
 
   public static TurbineDiagnostic format(Diagnostic.Kind severity, ErrorKind kind, String message) {
     return create(severity, kind, ImmutableList.of(message), null, -1);
+  }
+
+  public static TurbineDiagnostic format(Diagnostic.Kind severity, ErrorKind kind) {
+    return create(severity, kind, ImmutableList.of(), null, -1);
   }
 
   /**
@@ -148,10 +149,9 @@ public class TurbineDiagnostic {
 
   @Override
   public boolean equals(@Nullable Object obj) {
-    if (!(obj instanceof TurbineDiagnostic)) {
+    if (!(obj instanceof TurbineDiagnostic that)) {
       return false;
     }
-    TurbineDiagnostic that = (TurbineDiagnostic) obj;
     return severity.equals(that.severity)
         && kind.equals(that.kind)
         && args.equals(that.args)

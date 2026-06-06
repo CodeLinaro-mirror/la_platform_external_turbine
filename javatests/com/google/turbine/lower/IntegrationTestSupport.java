@@ -435,12 +435,11 @@ public final class IntegrationTestSupport {
   private static void collectTypesFromAnnotationValue(Set<String> types, Object v) {
     if (v instanceof List) {
       collectTypesFromAnnotationValues(types, (List<?>) v);
-    } else if (v instanceof Type) {
-      collectTypesFromSignature(types, ((Type) v).getDescriptor());
-    } else if (v instanceof AnnotationNode) {
-      collectTypesFromAnnotation(types, (AnnotationNode) v);
-    } else if (v instanceof String[]) {
-      String[] enumValue = (String[]) v;
+    } else if (v instanceof Type type) {
+      collectTypesFromSignature(types, type.getDescriptor());
+    } else if (v instanceof AnnotationNode annotationNode) {
+      collectTypesFromAnnotation(types, annotationNode);
+    } else if (v instanceof String[] enumValue) {
       collectTypesFromSignature(types, enumValue[0]);
     }
   }
@@ -471,11 +470,11 @@ public final class IntegrationTestSupport {
             new SignatureVisitor(Opcodes.ASM9) {
               private final Set<String> classes = classes1;
               // class signatures may contain type arguments that contain class signatures
-              Deque<List<String>> pieces = new ArrayDeque<>();
+              final Deque<List<String>> pieces = new ArrayDeque<>();
 
               @Override
               public void visitInnerClassType(String name) {
-                pieces.element().add(name);
+                pieces.getFirst().add(name);
               }
 
               @Override
@@ -586,7 +585,7 @@ public final class IntegrationTestSupport {
         setupJavac(sources, classpath, options, collector, fs, out, ImmutableList.of());
 
     if (!task.call()) {
-      fail(collector.getDiagnostics().stream().map(d -> d.toString()).collect(joining("\n")));
+      fail(collector.getDiagnostics().stream().map(Object::toString).collect(joining("\n")));
     }
 
     List<Path> classes = new ArrayList<>();
