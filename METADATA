@@ -8,13 +8,13 @@ third_party {
   license_type: NOTICE
   last_upgrade_date {
     year: 2026
-    month: 11
-    day: 19
+    month: 12
+    day: 1
   }
   homepage: "https://github.com/google/turbine"
   identifier {
     type: "Git"
     value: "https://github.com/google/turbine"
-    version: "2bde671457ee6e8df1ad776a3f946dff6bbb6f20"
+    version: "a4e9b1b6d00025bd0f670837e3bd20778dee9d37"
   }
 }
